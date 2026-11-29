@@ -13,12 +13,16 @@ Diese Anleitung beschreibt die öffentlich angebotenen Funktionen. Die im verbun
 | `pruefung_get_equipment` | `identifier`; optional `station_id` | Gerät, Plan oder `plan:null`, Berechtigung und historischer Kontext |
 | `pruefung_get_checklist` | `identifier`; optional `station_id`, `inspection_kind` | Autoritative Legacy-/Compliance-Checkliste einschließlich Checksumme, Metadaten und Anforderungen |
 | `pruefung_get_history` | `identifier`; optional `station_id`, `limit` 1–50 | Historische Prüfungen und vorhandene Evidenzhashes; kein `offset`-Argument |
+| `pruefung_list_equipment_categories` | keine | Gültige Kategoriecodes und Bezeichnungen für Anlagen; `legacy_interval_months` ist nur ein Altbestands-Standard, kein Prüfplan oder Compliance-Intervall |
+| `pruefung_suggest_equipment_plan` | `identifier`; optional `station_id` | Nur lesend: `candidate_profiles` mit Profil, Quelle/Revision und `schedule_limits[]`, `current_plan`, `equipment_version`, `plan_version`; `plan_version` ist eine opake Marke |
+
+`candidate_profiles` und `schedule_limits[].maximum_months` sind Optionen und Grenzen, keine Empfehlung und keine Festlegung. Ein Kategoriename oder Gerätename begründet kein Profil. `current_plan: []` und `plan: null` bedeuten „kein Plan konfiguriert“.
 
 Prüfarten: `regular`, `load`, `initial`, `event`. Historische Zeitstempel oder Nachweise können fehlen; fehlende Daten nicht ergänzen. Ein lesbares Legacy-Template garantiert keinen für eine neue Compliance-Prüfung gültigen Plan.
 
 ## Schreibwerkzeuge
 
-Nur verfügbar, wenn der Server Schreibfunktionen aktiviert und der angemeldete Zugang `pruefung.write` besitzt. Aktuelle Mitgliedschaft, Rolle, Qualifikation, Grant, Entitlement und Compliance werden unabhängig geprüft. `pruefung.read` bleibt für Lesewerkzeuge erforderlich.
+Nur verfügbar, wenn der Server Schreibfunktionen aktiviert und der angemeldete Zugang den passenden Scope besitzt: `pruefung.write` für Prüfentwürfe, `pruefung.equipment.manage` für Geräte- und Planverwaltung. Aktuelle Mitgliedschaft, Rolle, Qualifikation, Grant, Entitlement und Compliance werden unabhängig geprüft. `pruefung.read` bleibt für Lesewerkzeuge erforderlich.
 
 ### `pruefung_start_inspection`
 
@@ -38,6 +42,23 @@ Zusätzliche vorbereitete Angaben: `result`, `procedure_evidence`, `signature_na
 Gesamtresultate: `ok`, `monitor`, `repair`, `retired`. Ein ausgefallener Pflichtpunkt kann eine strengere Entscheidung erfordern. Ein „reparieren“-Ergebnis nicht wählen, wenn die anwendbaren Regeln Aussonderung verlangen.
 
 Antwortfelder: `draft_id`, `received`, `outstanding`, `warnings`. Noch fehlende Angaben abarbeiten. Es gibt hier kein Feld `confirmation_url`.
+
+### Geräteverwaltung
+
+Diese Werkzeuge verlangen `pruefung.equipment.manage`, aktuelle Stationsadministration, Schreib-Entitlement und den serverseitigen Schreibschalter. Sie verleihen **keine** Prüfqualifikation.
+
+- `pruefung_create_equipment`: nur `category_code` erforderlich; optional `identifier` (sonst generiert), Hersteller, Modell, Seriennummer, Daten, Fahrzeug, Fach, Notizen. Legt weder Prüfung noch Plan an.
+- `pruefung_update_equipment`: `identifier` und die aktuelle `equipment_version` aus `pruefung_get_equipment` sind Pflicht; veraltete Versionen werden abgelehnt. Kategorie und Kennung sind unveränderlich.
+- `pruefung_apply_equipment_plan`: siehe unten.
+
+### `pruefung_apply_equipment_plan`
+
+Pflicht: `identifier`, `equipment_version`, `plan_version`, `profile`, `manufacturer_reference`, `schedule_basis`, `availability` (`present`/`missing`), `schedules`. Optional je Profil: `event_due`, `manufacture_year`, `belt_type`, `manufacturer_end_of_life`, `material`, `ladder_parts`.
+
+- `schedules` ist ein Objekt, das **genau** die für das gewählte Profil zurückgegebenen Arten enthält; jede Art ist `{months: ganzzahl 1–120, next_due: JJJJ-MM-TT}`. Fehlende Arten nicht ergänzen, Grenzen nicht überschreiten.
+- `plan_version` und `equipment_version` unverändert übernehmen. Änderungen an Gerät oder Plan entwerten den Vorschlag (`equipment_changed`, `plan_changed`): neu laden und erneut bestätigen lassen.
+- `manufacturer_reference` und `schedule_basis` sind tatsächlich belegte Angaben, keine Platzhalter. Ohne Herstellerangabe und Gefährdungsbeurteilung nicht aufrufen.
+- Mögliche Fehler: `forbidden_role`, `feature_unavailable`, `plan_changed`, `equipment_changed`, `invalid_parameter`, `tier_limit_reached`.
 
 ### Persönliche Freigabe
 
@@ -62,7 +83,9 @@ Erfolg enthält `inspection_id`, `result`, `next_due`, `evidence_sha256` und `pd
 | `station_required` | Nach autorisierter Station fragen |
 | `station_not_found`, `equipment_not_found` | Kennung und eigene Stationswahl klären; keine fremden Geräte enumerieren |
 | `insufficient_scope`, `forbidden_role`, `no_authorization` | Stoppen, nötige Rechte/Qualifikation erklären; keine alternativen Zugangsdaten suchen |
-| `plan_missing` | Berechtigte Person muss den Plan in der Anwendung pflegen |
+| `plan_missing`, `profile_required` | Plan fehlt bzw. Profil nicht gewählt; berechtigte Person muss ihn mit belegten Grundlagen pflegen |
+| `plan_changed`, `equipment_changed` | Vorschlag veraltet; neu laden, Werte erneut bestätigen lassen |
+| `feature_unavailable` | Geräteverwaltung serverseitig nicht aktiv; stoppen, nicht umgehen |
 | `confirmation_required` | Vollständige Daten erneut persönlich im ersten System bestätigen lassen |
 | `checklist_changed` | Anforderungen neu laden, Unterschiede prüfen, erneut freigeben lassen |
 | `draft_expired`, `draft_not_found`, `already_submitted` | Status/Historie klären, nicht blind neuen Entwurf einreichen |

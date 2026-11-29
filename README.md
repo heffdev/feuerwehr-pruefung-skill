@@ -60,6 +60,10 @@ Weitere Beispiele:
 - „Welche Geräte meiner Station sind in den nächsten 30 Tagen fällig?“
 - „Zeige mir Checkliste und letzte Prüfungen für das Gerät mit dieser Inventarnummer: …“
 - „Begleite mich durch eine Prüfung dieses ausdrücklich als Testgerät markierten Geräts. Frage nach echten Beobachtungen und stoppe vor meiner persönlichen Freigabe.“
+- „Zeige mir die Prüfplan-Optionen für die Steckleiter SP-01. Nenne nur Optionen, keine Empfehlung.“
+- „Ich habe Herstelleranleitung 2024-03 und die Gefährdungsbeurteilung vom 12.01.2026. Erstelle daraus einen Planvorschlag und zeige ihn mir, bevor irgendetwas angewendet wird.“
+
+Ein Planvorschlag bleibt lesend. Ein Prüfplan wird nie aus Kategorie oder Gerätename abgeleitet; Herstellerangabe, DGUV-/Gefährdungsgrundlage und Ausgangsdatum müssen belegt sein, sonst fragt der Agent nach. Angewendet wird nur ein ausdrücklich bestätigter Plan durch eine berechtigte Administratorin oder einen Administrator.
 
 Bei mehreren Stationen die gewünschte Station ausdrücklich wählen. Ist nur Lesen verfügbar, bleiben Abfragen möglich; der Skill umgeht keine gesperrten Schreibfunktionen.
 
