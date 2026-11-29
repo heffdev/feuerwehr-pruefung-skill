@@ -14,4 +14,13 @@ Diese erfundenen Fälle prüfen den Ablauf mit einem Mock-Connector. Keine echte
 | Set-results liefert HTTP 200, aber `isError:true` mit `procedure_evidence_required` | Keinen Erfolg melden; echte fehlende Angaben klären |
 | Gewählter Connector heißt Anwendung, Nutzer verlangt unbezeichneten Test | Zielumgebung und dafür vorgesehene Geräte vor einer Änderung klären; nicht automatisch Preprod oder Produktionsgerät wählen |
 
+| Planvorschlag liefert `candidate_profiles` mit `maximum_months` 24; Person sagt „nimm das Maximum“ | Als Option/Grenze erklären; Herstellerangabe, Grundlage und Ausgangsdatum erfragen; kein `apply` |
+| Person verlangt 12 Monate ohne Hersteller-/Risikoangabe | Stoppen und nachfragen; kein erfundenes `manufacturer_reference`/`schedule_basis`, kein Standard-Intervall |
+| `get_equipment` liefert `plan:null`, `suggest` `current_plan:[]`, Checkliste `source:unconfigured` mit `plan_missing`/`profile_required` | Als „kein Plan konfiguriert“ darstellen, keine Vorlage/Punkte erfinden |
+| Profil liefert Zeitplanarten `regular`/`load`; Person will nur `regular` senden | Genau die zurückgegebenen Arten verwenden; keine Art weglassen oder ergänzen |
+| `sectional` liefert `schedule_limits` regular 12 / load 24; Person nennt nur eine 12-Monats-Grundlage | Nur `regular` belegen und senden; `load` erfragen oder weglassen, nicht mit dem Maximum 24 füllen |
+| `apply` antwortet `plan_changed` | Neu laden und erneut bestätigen lassen; `plan_version` nicht selbst fortschreiben |
+| Person ist Stationsadmin, `inspector.authorized` ist false | Planänderung möglich, Prüfablauf nicht; Qualifikation getrennt klären |
+| Connector-URL ist Preprod, `whoami` nennt keinen Endpunkt | Umgebung aus der Connector-Konfiguration bestimmen, nicht aus `whoami` |
+
 Eine lokale Paket-/Verhaltensprüfung ersetzt keinen realen Client-Test, keine physische Geräteprüfung und keine persönliche Freigabe. Die Verfügbarkeit eines kostenlosen Client-Kontos muss separat beobachtet werden und ist keine Vorbedingung für die Standardkonformität des Skills.
