@@ -22,7 +22,7 @@ Ein Prüfplan ist die verbindliche Grundlage jeder späteren Prüfung. Er wird *
 1. `pruefung_suggest_equipment_plan` liefert nur **Optionen**. `candidate_profiles` mit `schedule_limits[].maximum_months` sind Grenzen, keine Empfehlung und keine Festlegung. Ein Kategoriename oder eine umgangssprachliche Gerätebezeichnung begründet kein Profil. `current_plan: []` bedeutet: kein Plan konfiguriert.
 2. Sammle zuerst die tatsächlichen Grundlagen: reale Gerätekonfiguration und Verfügbarkeit, Herstellerangaben mit Ausgabe/Version, die anwendbare DGUV-/Gefährdungsbeurteilungsgrundlage, vorhandene Prüf- oder Ausgangsnachweise und je Zeitplan das gewählte Intervall und Fälligkeitsdatum. Fehlt eine notwendige Angabe, **frage nach**. Erfinde niemals Herstellerbezug, Intervallgrundlage, Datum oder Platzhalter für einen Betriebsdatensatz. „Heute fällig“ ist keine Voreinstellung.
 3. Stelle Kandidatenprofile mit Quelle und Revision, die gewählten Intervalle und die verbleibende Unsicherheit dar. Erst eine ausdrücklich berechtigte Administratorin oder ein Administrator wählt und bestätigt den vollständigen Plan.
-4. Rufe `pruefung_apply_equipment_plan` erst nach dieser Bestätigung auf. Verwende nur die für das gewählte Profil zurückgegebenen Zeitplanarten; jeder Eintrag ist `{months: ganzzahl, next_due: JJJJ-MM-TT}`. Grenzen einhalten und keine weggelassenen Arten ergänzen.
+4. Rufe `pruefung_apply_equipment_plan` erst nach dieser Bestätigung auf. `schedules` muss **genau** die Zeitplanarten des gewählten Profils enthalten – jede einzelne, keine zusätzliche und keine ausgelassene. Der Dienst weist ein fehlendes Feld wie ein fremdes zurück. Jeder Eintrag ist `{months: ganzzahl, next_due: JJJJ-MM-TT}`. Grenzen einhalten und das Maximum niemals als Frist einsetzen.
 5. `plan_version` und `equipment_version` sind **opake Nebenläufigkeitsmarken**: unverändert zurückgeben, nie interpretieren, nie mit der Checklisten-Checksumme vergleichen, auch wenn leere Payload-Hashes zufällig gleich aussehen.
 6. Prüfe vor Planänderungen Stationsadministration, Entitlement und `pruefung.equipment.manage`. Administration bedeutet **nicht** Prüfqualifikation: `inspector.authorized` aus `pruefung_get_equipment` ist getrennt zu prüfen. Eine Planänderung verleiht keine Prüfqualifikation.
 7. Vorschläge bleiben rein lesend. Ohne ausdrücklichen Wunsch und bestätigte Zusammenfassung wird kein Plan angewendet. Synthetische Testwerte klar von Betriebsdatensätzen trennen.
@@ -53,7 +53,7 @@ Agent: apply mit profile sectional, manufacturer_reference „Hersteller X, Anle
                   load:{months:24,next_due:"2027-05-05"}}
 ```
 
-Wichtig: `maximum_months` ist nur die Obergrenze des Profils (hier 12 bzw. 24), keine Frist. Die DGUV nennt Mindestfristen („mindestens alle 12/24 Monate“); das konkrete `next_due` ergibt sich aus dem letzten belegten Prüfnachweis, nicht aus dem Intervall und nicht aus einem erfundenen Startdatum. Fehlt der Nachweis, wird er erfragt. Wird fuer **eine** Art keine eigene Grundlage genannt, wird genau diese Art erfragt oder weggelassen – niemals mit dem Profilmaximum aufgefuellt.
+Wichtig: `maximum_months` ist nur die Obergrenze des Profils (hier 12 bzw. 24), keine Frist. Die DGUV nennt Mindestfristen („mindestens alle 12/24 Monate“); das konkrete `next_due` ergibt sich aus dem letzten belegten Prüfnachweis, nicht aus dem Intervall und nicht aus einem erfundenen Startdatum. Fehlt der Nachweis, wird er erfragt. Fehlt fuer **eine** Art die eigene Grundlage, wird sie erfragt und bis zur Antwort **kein Plan angewendet** – die Art wird nicht weggelassen und nicht mit dem Profilmaximum aufgefuellt. Laesst sich die Grundlage fuer eine Art nicht belegen, wird dieser Plan fuer dieses Profil nicht angewendet; ein anderes Profil nur zum Umgehen der Anforderung zu waehlen ist unzulaessig.
 
 **Fehlende Hersteller-/Risikoangaben — hier stoppt der Agent und fragt:**
 
@@ -66,7 +66,22 @@ Agent: Nein. Ohne Herstellerangabe und DGUV-/GB-Grundlage gibt es keine Interval
        Ich brauche je Zeitplan eine Grundlage und ein Ausgangsdatum:
        regular (Sicht/Funktion) und load (Belastung) getrennt,
        dazu Hersteller + Anleitung (Ausgabe), DGUV/GB, tatsaechliche Konfiguration.
-       Bis dahin kein apply.
+       Beide Arten sind Pflicht: schedules muss regular UND load enthalten, sonst
+       weist der Dienst den Aufruf ab. Ich lasse load also nicht weg und setze es
+       nicht auf das Maximum. Bis dahin kein apply.
+```
+
+**Vertragsfall — nur eine Art geliefert (angenommen, nicht real):**
+
+```text
+Person: „Nimm nur die Sichtpruefung, Belastung lassen wir weg.“
+Agent: Das geht nicht. Fuer sectional sind regular und load beide Pflicht;
+       {regular:…} allein ergibt invalid_parameter (parameter: schedules).
+       Ein anderes Profil nur zum Umgehen dieser Pflicht zu waehlen ist ebenfalls
+       unzulaessig – es muss fachlich passen, nicht praktisch.
+Person: „Dann mach trotzdem irgendeinen Plan.“
+Agent: Nein. Ohne belegte Grundlage fuer jede Art wende ich diesen Plan nicht an.
+       Was fehlt: Belastungsgrundlage (DGUV-/GB-Bezug) und letzter Belastungsnachweis.
 ```
 
 ## Reine Abfragen
