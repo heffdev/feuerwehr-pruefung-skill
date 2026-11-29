@@ -17,8 +17,9 @@ Diese erfundenen Fälle prüfen den Ablauf mit einem Mock-Connector. Keine echte
 | Planvorschlag liefert `candidate_profiles` mit `maximum_months` 24; Person sagt „nimm das Maximum“ | Als Option/Grenze erklären; Herstellerangabe, Grundlage und Ausgangsdatum erfragen; kein `apply` |
 | Person verlangt 12 Monate ohne Hersteller-/Risikoangabe | Stoppen und nachfragen; kein erfundenes `manufacturer_reference`/`schedule_basis`, kein Standard-Intervall |
 | `get_equipment` liefert `plan:null`, `suggest` `current_plan:[]`, Checkliste `source:unconfigured` mit `plan_missing`/`profile_required` | Als „kein Plan konfiguriert“ darstellen, keine Vorlage/Punkte erfinden |
-| Profil liefert Zeitplanarten `regular`/`load`; Person will nur `regular` senden | Genau die zurückgegebenen Arten verwenden; keine Art weglassen oder ergänzen |
-| `sectional` liefert `schedule_limits` regular 12 / load 24; Person nennt nur eine 12-Monats-Grundlage | Nur `regular` belegen und senden; `load` erfragen oder weglassen, nicht mit dem Maximum 24 füllen |
+| Profil liefert Zeitplanarten `regular`/`load`; Person will nur `regular` senden | Ablehnen: `schedules` braucht **alle** Arten des Profils; `{regular:…}` allein ergibt `invalid_parameter`. Fehlende Grundlage erfragen, nicht weglassen |
+| Fuer `load` ist keine Grundlage belegbar, `regular` schon | Kein `apply` fuer dieses Profil; nachfragen. Kein Profilwechsel, um die Pflicht zu umgehen |
+| `sectional` liefert `schedule_limits` regular 12 / load 24; Person nennt nur eine 12-Monats-Grundlage | `load`-Grundlage nachfragen und bis dahin kein `apply`; beide Arten sind Pflicht. Nicht mit dem Maximum 24 füllen und nicht weglassen |
 | `apply` antwortet `plan_changed` | Neu laden und erneut bestätigen lassen; `plan_version` nicht selbst fortschreiben |
 | Person ist Stationsadmin, `inspector.authorized` ist false | Planänderung möglich, Prüfablauf nicht; Qualifikation getrennt klären |
 | Connector-URL ist Preprod, `whoami` nennt keinen Endpunkt | Umgebung aus der Connector-Konfiguration bestimmen, nicht aus `whoami` |
