@@ -36,13 +36,16 @@ Agent: suggest → candidate_profiles[sectional], schedule_limits:
        Rueckfrage je Zeitplan: Herstellerangabe + Ausgabe, DGUV-/GB-Grundlage,
        tatsaechliche Konfiguration (Material, Teilekombination), Inbetriebnahme-Datum?
 Person: „Hersteller X, Anleitung 2024-03, Holz 4B.
-       Sicht-/Funktionspruefung: DGUV 305-002 4.1.1, 12 Monate ab Inbetriebnahme 05.05.2025.
-       Belastungspruefung: DGUV 305-002 4.1.2, 24 Monate, erstmals faellig 05.05.2025,
-       letzte Belastungspruefung laut Nachweis 05.05.2025 ohne Maengel.“
-Agent: zeigt Profil sectional, Revision 2021-12-app-2026-09-10-r4, und je Zeitplan Grundlage + Datum:
-       regular 12 → 2026-05-05 (DGUV 4.1.1)
-       load    24 → 2027-05-05 (DGUV 4.1.2, Belastungsnachweis 05.05.2025)
-       Restunsicherheit: keine Herstellerverkuerzung der Fristen angegeben.
+       Sicht-/Funktionspruefung: DGUV 305-002 Abschnitt 4.1.1, mindestens alle 12 Monate.
+       Belastungspruefung: DGUV 305-002 Abschnitt 4.1.2, mindestens alle 24 Monate, nur wenn
+       die Sicht-/Funktionspruefung keine Maengel ergab.
+       Letzter Nachweis: Sicht/Funktion 05.05.2025, Belastung 05.05.2025, jeweils ohne Maengel.“
+Agent: zeigt Profil sectional, Revision 2021-12-app-2026-09-10-r4, je Zeitplan Grundlage und
+       das aus dem letzten Nachweis abgeleitete Datum:
+       regular 12 → 2026-05-05 (Nachweis 05.05.2025 + 12 Monate)
+       load    24 → 2027-05-05 (Nachweis 05.05.2025 + 24 Monate, nur bei maengelfreier Sichtpruefung)
+       Restunsicherheit: keine Herstellerverkuerzung der Fristen angegeben; das ist das
+       frueheste zulaessige Datum, kein automatisch faelliges.
 Person: „Ja, so anwenden.“
 Agent: apply mit profile sectional, manufacturer_reference „Hersteller X, Anleitung 2024-03“,
        schedule_basis „DGUV 305-002 4.1.1 (12 Monate) und 4.1.2 (24 Monate)“,
@@ -50,7 +53,7 @@ Agent: apply mit profile sectional, manufacturer_reference „Hersteller X, Anle
                   load:{months:24,next_due:"2027-05-05"}}
 ```
 
-Wichtig: `maximum_months` ist nur die Obergrenze des Profils (hier 12 bzw. 24), keine Frist. Wird fuer **eine** Art keine eigene Grundlage genannt, wird genau diese Art erfragt oder weggelassen – niemals mit dem Profilmaximum aufgefuellt.
+Wichtig: `maximum_months` ist nur die Obergrenze des Profils (hier 12 bzw. 24), keine Frist. Die DGUV nennt Mindestfristen („mindestens alle 12/24 Monate“); das konkrete `next_due` ergibt sich aus dem letzten belegten Prüfnachweis, nicht aus dem Intervall und nicht aus einem erfundenen Startdatum. Fehlt der Nachweis, wird er erfragt. Wird fuer **eine** Art keine eigene Grundlage genannt, wird genau diese Art erfragt oder weggelassen – niemals mit dem Profilmaximum aufgefuellt.
 
 **Fehlende Hersteller-/Risikoangaben — hier stoppt der Agent und fragt:**
 
