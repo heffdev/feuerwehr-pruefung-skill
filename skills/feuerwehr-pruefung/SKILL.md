@@ -31,25 +31,39 @@ Ein Prüfplan ist die verbindliche Grundlage jeder späteren Prüfung. Er wird *
 
 ```text
 Person: „Steckleiter SP-01 braucht einen Prüfplan.“
-Agent: suggest → candidate_profiles[sectional], schedule_limits: regular max 24, load max 24
-       Rueckfrage: Herstellerangabe + Ausgabe, Gefaehrdungsbeurteilung, Inbetriebnahme-Datum?
-Person: „Hersteller X, Anleitung 2024-03, GB vom 12.01.2026, Inbetriebnahme 05.05.2025, jaeger 12 Monate.“
-Agent: zeigt Profil sectional (Revision …), Intervalle regular 12 / load 24,
-       next_due 05.05.2026 / 05.05.2027, Quelle Hersteller X 2024-03 + GB
+Agent: suggest → candidate_profiles[sectional], schedule_limits:
+       regular maximum_months 12, load maximum_months 24
+       Rueckfrage je Zeitplan: Herstellerangabe + Ausgabe, DGUV-/GB-Grundlage,
+       tatsaechliche Konfiguration (Material, Teilekombination), Inbetriebnahme-Datum?
+Person: „Hersteller X, Anleitung 2024-03, Holz 4B.
+       Sicht-/Funktionspruefung: DGUV 305-002 4.1.1, 12 Monate ab Inbetriebnahme 05.05.2025.
+       Belastungspruefung: DGUV 305-002 4.1.2, 24 Monate, erstmals faellig 05.05.2025,
+       letzte Belastungspruefung laut Nachweis 05.05.2025 ohne Maengel.“
+Agent: zeigt Profil sectional, Revision 2021-12-app-2026-09-10-r4, und je Zeitplan Grundlage + Datum:
+       regular 12 → 2026-05-05 (DGUV 4.1.1)
+       load    24 → 2027-05-05 (DGUV 4.1.2, Belastungsnachweis 05.05.2025)
+       Restunsicherheit: keine Herstellerverkuerzung der Fristen angegeben.
 Person: „Ja, so anwenden.“
 Agent: apply mit profile sectional, manufacturer_reference „Hersteller X, Anleitung 2024-03“,
-       schedule_basis „GB 12.01.2026, 12 Monate“, schedules
-       {regular:{months:12,next_due:"2026-05-05"}, load:{months:24,next_due:"2027-05-05"}}
+       schedule_basis „DGUV 305-002 4.1.1 (12 Monate) und 4.1.2 (24 Monate)“,
+       schedules {regular:{months:12,next_due:"2026-05-05"},
+                  load:{months:24,next_due:"2027-05-05"}}
 ```
+
+Wichtig: `maximum_months` ist nur die Obergrenze des Profils (hier 12 bzw. 24), keine Frist. Wird fuer **eine** Art keine eigene Grundlage genannt, wird genau diese Art erfragt oder weggelassen – niemals mit dem Profilmaximum aufgefuellt.
 
 **Fehlende Hersteller-/Risikoangaben — hier stoppt der Agent und fragt:**
 
 ```text
-Person: „Setz einfach 12 Monate, das passt schon.“
-Agent: Nein. Ohne Herstellerangabe und Gefaehrdungsbeurteilung gibt es keine Intervallgrundlage.
-       candidate_profiles nennt nur Optionen; maximum_months ist eine Grenze, keine Vorgabe.
-       Ich brauche: Hersteller + Anleitung (Ausgabe), GB/DGUV-Grundlage,
-       tatsaechliche Konfiguration und ein Ausgangsdatum. Bis dahin kein apply.
+Person: „Setz einfach 12 Monate, das passt schon. Und den Rest wie vorgegeben.“
+Agent: Nein. Ohne Herstellerangabe und DGUV-/GB-Grundlage gibt es keine Intervallgrundlage.
+       candidate_profiles nennt nur Optionen; maximum_months (regular 12, load 24) ist eine
+       Obergrenze, keine Frist. load hat damit noch keine eigene Grundlage:
+       maximum 24 bedeutet nicht „24 Monate ansetzen“.
+       Ich brauche je Zeitplan eine Grundlage und ein Ausgangsdatum:
+       regular (Sicht/Funktion) und load (Belastung) getrennt,
+       dazu Hersteller + Anleitung (Ausgabe), DGUV/GB, tatsaechliche Konfiguration.
+       Bis dahin kein apply.
 ```
 
 ## Reine Abfragen

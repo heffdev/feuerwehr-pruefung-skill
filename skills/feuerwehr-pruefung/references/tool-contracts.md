@@ -55,9 +55,10 @@ Diese Werkzeuge verlangen `pruefung.equipment.manage`, aktuelle Stationsadminist
 
 Pflicht: `identifier`, `equipment_version`, `plan_version`, `profile`, `manufacturer_reference`, `schedule_basis`, `availability` (`present`/`missing`), `schedules`. Optional je Profil: `event_due`, `manufacture_year`, `belt_type`, `manufacturer_end_of_life`, `material`, `ladder_parts`.
 
-- `schedules` ist ein Objekt, das **genau** die für das gewählte Profil zurückgegebenen Arten enthält; jede Art ist `{months: ganzzahl 1–120, next_due: JJJJ-MM-TT}`. Fehlende Arten nicht ergänzen, Grenzen nicht überschreiten.
+- `schedules` ist ein Objekt, das **genau** die für das gewählte Profil zurückgegebenen Arten enthält; jede Art ist `{months: ganzzahl, next_due: JJJJ-MM-TT}` und muss die eigene, belegte Intervallgrundlage dieser Art abbilden. `schedule_limits[].maximum_months` ist je Art die Obergrenze (Beispiel `sectional`: regular 12, load 24). Fehlende Arten nicht ergänzen, Grenzen nicht überschreiten und das Maximum niemals als Frist einsetzen.
 - `plan_version` und `equipment_version` unverändert übernehmen. Änderungen an Gerät oder Plan entwerten den Vorschlag (`equipment_changed`, `plan_changed`): neu laden und erneut bestätigen lassen.
 - `manufacturer_reference` und `schedule_basis` sind tatsächlich belegte Angaben, keine Platzhalter. Ohne Herstellerangabe und Gefährdungsbeurteilung nicht aufrufen.
+- Beispiel `sectional` (Steckleiter): `schedule_limits` regular 12 / load 24. Zulässig ist z. B. `{regular:{months:12,next_due:…}, load:{months:24,next_due:…}}`, **nur** wenn beide Fristen je eigene belegte Grundlagen haben. Ohne Belastungsgrundlage wird `load` erfragt oder weggelassen – nicht auf 24 gesetzt.
 - Mögliche Fehler: `forbidden_role`, `feature_unavailable`, `plan_changed`, `equipment_changed`, `invalid_parameter`, `tier_limit_reached`.
 
 ### Persönliche Freigabe
