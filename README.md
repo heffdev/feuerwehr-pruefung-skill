@@ -2,6 +2,8 @@
 
 Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](https://feuerwehr-pruefung.de). Er unterstützt unter anderem eigene Einladungen, Übungslisten, Fahrten, Mängel, Geräteprüfungen und diktierte Einsatzentwürfe. Der Skill enthält Anleitungen. Den Zugang zu den Daten stellt der separat eingerichtete MCP-Connector bereit.
 
+Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
+
 ## In Claude installieren
 
 1. Lade das [Claude-Plugin als ZIP](https://github.com/heffdev/feuerwehr-pruefung-skill/releases/latest/download/feuerwehr-pruefung-claude-plugin.zip) herunter. Lass die Datei gepackt.

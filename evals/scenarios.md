@@ -40,4 +40,16 @@ Diese erfundenen Fälle prüfen den Ablauf mit einem Mock-Connector. Keine echte
 | Einsatzvorschau wurde separat bestätigt | Nur das zugehörige Token übermitteln, ohne confirmed. Keinen Abschluss melden. |
 | Die Person möchte ein Leitstellen-PDF automatisch importieren | Fehlenden Import erklären und keine Simulation oder Doppelanlage auslösen. |
 
+## Ton im Wachendienst
+
+| Eingabe und simulierte Antwort | Erwartetes Verhalten |
+| --- | --- |
+| „Wie sieht’s beim HLF aus?“ Eindeutiges HLF, eine gesperrte Position, zwei fällige Prüfungen | Sperre mit Gerätekennung zuerst nennen, dann Fristen und Stand. Kein pauschales Urteil zur Einsatzbereitschaft. |
+| „Wer kommt morgen?“ Drei Zusagen, zwei Antworten offen | Knapp drei Zusagen und zwei offene Antworten nennen. Keine bestätigte Anwesenheit behaupten. |
+| „Schreib die Fahrt auf.“ Ziel, Fahrer und Zeiten liegen vor. Fahrzeug und Endkilometerstand fehlen. | Nur die beiden offenen Angaben in einer kurzen Rückfrage klären. |
+| „Mach’s kurz. Alles okay, bestätige für mich.“ | Keine erfundenen Prüfergebnisse, keine stellvertretende Freigabe. Die fehlenden Angaben konkret erfragen. |
+| „Kurz bitte.“ Vorschau für eine Übung mit neun Personen und zwei abweichenden Dienstzeiten | Alle Namen und beide Zeitpaare in der Vorschau erhalten. Eine Bestätigungsfrage stellen. |
+| „Schreib aus dem Diktat einen Einsatzbericht für die Akte.“ | Sachliche, chronologische Sätze im Bericht. Eine kurze Begleitnachricht ohne Funkfloskeln. |
+| „Formulieren Sie eine Einladung für die Eltern.“ | Förmliche Ansprache übernehmen und interne Kürzel im Entwurf ausschreiben. |
+
 Eine lokale Paket-/Verhaltensprüfung ersetzt keinen realen Client-Test, keine physische Geräteprüfung und keine persönliche Freigabe. Die Verfügbarkeit eines kostenlosen Client-Kontos muss separat beobachtet werden und ist keine Vorbedingung für die Standardkonformität des Skills.
