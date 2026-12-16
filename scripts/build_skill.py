@@ -5,16 +5,22 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
+NAME = "feuerwehr-pruefung"
+SKILL_FILES = (
+    "SKILL.md",
+    "references/tool-contracts.md",
+    "references/pruefung.md",
+    "references/wachendienst.md",
+    "references/einsaetze.md",
+)
 SKILL_ENTRIES = (
-    ("skills/feuerwehr-pruefung/SKILL.md", "feuerwehr-pruefung/SKILL.md"),
-    ("skills/feuerwehr-pruefung/references/tool-contracts.md", "feuerwehr-pruefung/references/tool-contracts.md"),
-    ("LICENSE", "feuerwehr-pruefung/LICENSE"),
+    *((f"skills/{NAME}/{file}", f"{NAME}/{file}") for file in SKILL_FILES),
+    ("LICENSE", f"{NAME}/LICENSE"),
 )
 PLUGIN_ENTRIES = (
-    (".claude-plugin/plugin.json", "feuerwehr-pruefung/.claude-plugin/plugin.json"),
-    ("skills/feuerwehr-pruefung/SKILL.md", "feuerwehr-pruefung/skills/feuerwehr-pruefung/SKILL.md"),
-    ("skills/feuerwehr-pruefung/references/tool-contracts.md", "feuerwehr-pruefung/skills/feuerwehr-pruefung/references/tool-contracts.md"),
-    ("LICENSE", "feuerwehr-pruefung/LICENSE"),
+    (".claude-plugin/plugin.json", f"{NAME}/.claude-plugin/plugin.json"),
+    *((f"skills/{NAME}/{file}", f"{NAME}/skills/{NAME}/{file}") for file in SKILL_FILES),
+    ("LICENSE", f"{NAME}/LICENSE"),
 )
 PACKAGES = (
     ("feuerwehr-pruefung-skill.zip", SKILL_ENTRIES),
@@ -55,7 +61,7 @@ def build():
         digest = sha256(archive.read_bytes()).hexdigest()
         digests.append(f"{digest}  {name}\n")
         print(f"Built {name}; sha256={digest}")
-    sums.write_text("".join(digests), encoding="utf-8")
+    sums.write_text("".join(digests), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

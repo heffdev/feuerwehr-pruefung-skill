@@ -1,6 +1,6 @@
-# Öffentliche Werkzeugreferenz
+# Werkzeugreferenz für Geräte und Prüfungen
 
-Diese Anleitung beschreibt die öffentlich angebotenen Funktionen. Die im verbundenen Client tatsächlich entdeckten Werkzeuge und Schemas sind maßgeblich. Clientpräfixe bei Werkzeugnamen sind möglich. Keine eigenen REST-Endpunkte oder Verwaltungswerkzeuge erfinden.
+Diese Anleitung behandelt die Geräte- und Prüfwerkzeuge. Die im verbundenen Client tatsächlich entdeckten Werkzeuge und Schemas sind maßgeblich. Clientpräfixe bei Werkzeugnamen sind möglich. Keine eigenen REST-Endpunkte oder Verwaltungswerkzeuge erfinden.
 
 ## Lesewerkzeuge
 
@@ -22,7 +22,7 @@ Prüfarten: `regular`, `load`, `initial`, `event`. Historische Zeitstempel oder 
 
 ## Schreibwerkzeuge
 
-Nur verfügbar, wenn der Server Schreibfunktionen aktiviert und der angemeldete Zugang den passenden Scope besitzt: `pruefung.write` für Prüfentwürfe, `pruefung.equipment.manage` für Geräte- und Planverwaltung. Aktuelle Mitgliedschaft, Rolle, Qualifikation, Grant, Entitlement und Compliance werden unabhängig geprüft. `pruefung.read` bleibt für Lesewerkzeuge erforderlich.
+Nur verfügbar, wenn der Server Schreibfunktionen aktiviert und der angemeldete Zugang den passenden Scope besitzt: `pruefung.write` für Prüfentwürfe, `pruefung.equipment.manage` für Geräte- und Planverwaltung. Aktuelle Mitgliedschaft, Rolle, Qualifikation, Grant, Entitlement und Compliance werden unabhängig geprüft. Die Geräteabfragen der Tabelle benötigen `pruefung.read`. Andere Aufgaben haben eigene Zugriffsrechte.
 
 ### `pruefung_start_inspection`
 
