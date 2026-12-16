@@ -12,11 +12,11 @@
 
 - **„Wann ist meine nächste Übung?“** Mit `pruefung_my_agenda` die Einladungen der angemeldeten Person abrufen. Den nächsten passenden, noch bevorstehenden Termin auswählen. Bei gleich plausiblen Treffern Datum, Uhrzeit und Titel zur Wahl stellen. `all_time_attendance` gilt für die gesamte Historie. Aus einer Einladung oder Antwort folgt keine Teilnahme.
 - **„Sag für Freitag zu.“** Nur für das eigene verknüpfte aktive Mitglied. `can_reply` beachten. Für `my_reply` die genaue Kombination aus `kind` (event oder training), `id` und `reply` (yes oder no) verwenden. Auch bei gleichen IDs die Art beibehalten. Bei passender bestehender Antwort genügt ein Hinweis. Familienfreigaben bleiben in der App.
-- **Veranstaltungen** mit `pruefung_list_events` suchen. Für `event` über `pruefung_event_groups` den zulässigen Kreis prüfen. Titel, Anfang, Ende, optional Ort und Art erfassen. Für eine Gruppe `audience=group` mit `group_id` wählen. Nur bei ausdrücklichem Auftrag für die ganze Wache `audience=station` ohne Gruppe wählen. Bei unklarer Zielgruppe nachfragen.
+- **Veranstaltungen** mit `pruefung_list_events` suchen. Für `event` über `pruefung_event_groups` den zulässigen Kreis prüfen. Titel, Anfang, Ende, optional Ort, Art und Beschreibung (`details`) erfassen. Für eine Gruppe `audience=group` mit `group_id` wählen. Nur bei ausdrücklichem Auftrag für die ganze Wache `audience=station` ohne Gruppe wählen. Bei unklarer Zielgruppe nachfragen.
 - **Ändern oder absagen** über `pruefung_manageable_events` oder `pruefung_manageable_drills` den richtigen zukünftigen Termin auswählen. Für `event_change` oder `drill_change` Aktion (edit oder cancel) und ID verwenden. Die Gruppe bleibt gleich. Bei Änderungen werden Antworten zurückgesetzt. Anzahl aus `affected_replies` und Folgen vor Bestätigung nennen. Familienvorgänge in der App bearbeiten.
 - **Rückmeldungen** über `pruefung_event_replies` erst suchen und bei Bedarf mit ID die Antworten lesen. Für die eigenen erfassten Teilnahmen `pruefung_my_attendance` nutzen.
 - **Veranstaltungsteilnahme** mit `pruefung_event_roll` ohne ID auf begonnene Veranstaltungen eingrenzen, dann mit ID die berechtigte Liste lesen. Für `event_attendance` nur ausdrücklich genannte Personen mit `member` und `present` eintragen. Bei Anwesenheit bleiben ausgelassene Zeiten erhalten. Abwesenheit entfernt Zeiten. „Nur Eva war da“ bei ungeklärtem Umfang nicht als Sammelabsage für alle anderen auslegen.
-- **Übung planen** mit `pruefung_drill_calendar` Termine und Gruppen prüfen. Für `drill` den passenden angebotenen Ausbildungscode, Beginn, Dauer in Minuten und gegebenenfalls Gruppe, Thema und Leitung nutzen. Keine pauschale Auswahl für die ganze Wache.
+- **Übung planen** mit `pruefung_drill_calendar` Termine und Gruppen prüfen. Für `drill` ausdrücklich `audience=group` mit Gruppen-ID oder nur auf eindeutigen Wunsch `audience=station` ohne Gruppe setzen. Den passenden angebotenen Ausbildungscode, Beginn, Dauer in Minuten und gegebenenfalls Gruppe, Thema und Leitung nutzen. Keine pauschale Auswahl für die ganze Wache.
 - **Geplante Übung abschließen** mit `pruefung_open_drills` finden. Für `drill_attendance` den tatsächlichen Anbieter oder Ausbilder und die **vollständige** Teilnehmerliste bestätigen lassen. Die Buchung schließt die Teilnahmeerfassung für diesen Termin ab. Bei einer Teilliste nicht abschließen.
 - **Eigenständiger Ausbildungsnachweis ohne Termin** ist ein separater Ablauf. Nur bei eindeutigem Auftrag `pruefung_prepare_training_attendance` mit Kurs, Datum, Anbieter und Teilnehmenden verwenden. Zuordnungen klären und vollständige Vorschau zeigen. Erst nach Bestätigung `pruefung_save_training_attendance` nur mit `review_token` aufrufen. Keinen Ersatznachweis anlegen, um eine fehlende Terminberechtigung zu umgehen.
 
@@ -60,7 +60,40 @@ Zeiten für Wachenaufgaben in Europe/Berlin verwenden. Relative Tage auf das akt
 4. Über `pruefung_document_details` vor einer Änderung die bisherigen Zuordnungen und Freigabe prüfen. Bei `document_change` ersetzt `refs` die vollständige Liste. Das Entfernen eines Ziels kann die Leserschaft erweitern. Mit `shared=true` erhalten Personen mit Zugriff auf **alle** Ziele Zugriff. Bei Freigabe den Leserkreis ausdrücklich bestätigen lassen. Einsatzunterlagen bleiben intern bei der Verwaltung.
 5. „Zuordnung entfernen“ ist kein Löschauftrag. `document_deletion` nur auf ausdrücklichen Wunsch. Vor der Bestätigung Dateiname, Titel, Wache, Zuordnungen und den dauerhaften Verlust der gesamten Datei nennen.
 
-## Vorschau und Bestätigung der 28 Wachenaufgaben
+## Beladung, Geräte und Objekte
+
+- „Pumpe auf das LF verlasten“ mit `pruefung_search_equipment` und `pruefung_list_vehicles` auflösen. Kennung, bisherige und neue Zuordnung zeigen. Für `vehicle_load` entweder `attach`, `detach` mit bisherigem Fahrzeug oder `move` mit Zielfahrzeug wählen. Für registrierte Fahrzeuge keine Freitextänderung versuchen. Bei abgewiesener Zuordnung bleibt die Beladung unverändert. Fehlt die Berechtigung, stoppen.
+- Für dauerhafte Sitzplätze mit `pruefung_vehicle_profile` beginnen. Bei `vehicle_profile` alle Plätze in Reihenfolge erhalten. Mindestbesatzung, Einheit und Jugendfreigabe nur auf ausdrücklichen Auftrag ändern. Bei einer einzelnen Übung die Übungsbesatzung bearbeiten.
+- Über `pruefung_maintenance_history` Typ, Prüfpunkte, Einheit, Werkstattpflicht und letzte Durchführung prüfen. Bei `maintenance_run` jedes Ergebnis in Reihenfolge mit Bezeichnung vorlesen. Fehlende Feststellungen erfragen. Bei Abweichung Notiz, ggf. Zähler und Werkstatt aufnehmen. Eine Sperre ausdrücklich abklären. `maintenance_type` braucht belegte Prüfpunkte und Intervall. Bei `maintenance_change` zwischen Vorwarnung und Aufhebung der Zuordnung unterscheiden.
+- Bei `pruefung_defect_history` die Fallnummer prüfen. Für `defect_repair` Datum, Arbeiten, Stückzahlen und Einzelpreise sowie Lohn in Euro bestätigen. Der Fall bleibt bis zur Prüfung offen. Keine Freigabe erteilen.
+- Für Objektkontakte `pruefung_site_contacts` verwenden. `site_contact` pflegt die Person, `site_change` das Objekt samt Zuordnung. Mit `pruefung_site_findings` Befund und Frist lesen. Bei `site_followup` nur die genannte Maßnahme berichtigen oder nach ausdrücklicher Erledigung abhaken.
+
+## Persönlicher Dienst und Nachweise
+
+- Für „meine“ Daten `pruefung_my_service` und `pruefung_my_contact` verwenden. Nur auf gezielten Wunsch `pruefung_my_emergency_contacts` lesen. Beim Ersetzen eines Eintrags mit `my_emergency_contact` Platz, Name, Telefonnummer und ggf. Beziehung vollständig klären. Keine Notfallkontakte im Lageüberblick. Für dienstliche Erreichbarkeit anderer `pruefung_division_contacts` nutzen. Nur innerhalb der eigenen Berechtigung über `division_contact` ändern.
+- Bei Korrekturen zuerst `pruefung_training_records` suchen, mit `event_id` öffnen und `training_record` mit dieser ID vorbereiten. Bei reiner Feldkorrektur `people` weglassen. Andernfalls die vollständige Liste zeigen, auch wer entfällt. Keine Dublette anlegen. Für Standortstunden bei `training_record` oder `drill_attendance` tatsächliche `site_minutes` und Entscheidung `site_counted` zusammen angeben. Nie aus der geplanten Dauer ableiten. Saldo über `pruefung_site_hours` prüfen.
+- Für `incident_credit` über `pruefung_list_incident_drafts` suchen, mit `pruefung_get_incident_draft` öffnen und `status=finalized` prüfen. `source`, `external_incident_id` und `version` übernehmen. Die `revision` ist keine Berichtsnummer. Bei fehlender Version in der App prüfen lassen. Die Anzahl ersetzt keinen Nachweis der tatsächlichen Beteiligung. Person und Vergleichbarkeit ausdrücklich bestätigen lassen. Tätigkeit, Gerät, Ort, Anbieter und Minuten prüfen. Bei `member_wear` nur die tatsächliche Tragezeit erfassen. Für Einsatzbezug Quelle, externe ID, Version und Trupp angeben. Keine eigene Bestätigung der Leistung abgeben.
+- Für benannte Fristen `pruefung_training_deadlines` und `pruefung_driver_deadlines` nutzen. Für `pruefung_course_gaps` erst den Kurscode suchen, dann alle erlaubten Seiten durchgehen, auch bei leerer Trefferseite mit `next_offset`. Fehlende Nachweise sind keine Aussage zur Tauglichkeit. Für berechtigte Verwaltungsaufgaben steht `pruefung_member_history` bereit.
+
+## Kleiderkammer und Bestellungen
+
+- Mit `pruefung_clothing_register` Kennung, Lagerort, Pflichtmerkmale und Historie lesen. Für `clothing_item` zur Änderung die ID, zur Anlage die Kennung nutzen. Bei `clothing_action` Werkstatt zur Reparatur und Kosten zum Abschluss angeben.
+- Für `clothing_batch` jedes Teil und die Zielperson prüfen. Ausgabe nur mit tatsächlicher Begründung der Ausnahme vom Scan. Rückgabe führt zur Prüfung. Für Umlagerung den Lagerort bestätigen.
+- Mit `pruefung_clothing_demand` Größen, Soll, Bestand und offene Bestellungen abgleichen. `clothing_target` unterscheidet persönliche Größe, persönliches Soll, Gruppe, Abteilung und Wache. Null entfernt das Soll. `clothing_order` dokumentiert Anforderung, bereits getätigte Bestellung, Teil- oder Vollzugang bzw. Storno. Beim Zugang `action=receive`, Bestell-ID `id`, gelieferte Menge `quantity` und Lagerort `storage` abgleichen. Für `identifiers` genau eine Kennung je Teil übergeben oder die automatische Vergabe ausdrücklich klären. Offene Restmenge nennen. Es geht keine Bestellung an einen Lieferanten.
+
+## Berichte, Hilfe und Downloads
+
+- Für Vergleiche zuerst `pruefung_annual_comparison` mit Jahr und bei Bedarf `compare=true`. Offene Erfassungen sind keine Fehlzeiten. Weitere Wachen nur auf Wunsch mit zurückgegebenem Bereich einbeziehen. Personenbezogene Quoten nur über `pruefung_participation_report` mit eigener Berechtigung. `pruefung_trip_book` enthält auch Fahrer und Ziele. Bei `pruefung_booking_history` Stornos herausstellen. `pruefung_bulletin_status` zeigt Versandstände ohne Empfängeradressen.
+- Für Exportfilter `pruefung_inventory_report` aufrufen. Zeitraum, Auswahl und den Link zur Formatauswahl nennen. `pruefung_app_help` durchsucht Hilfe nach Stichwort, mit `topic` folgen die Schritte.
+- `pruefung_app_document` liefert geschützte Links. Für Prüfprotokoll, Gerätepass oder Etiketten `inspection_pdf`, `passport_pdf`, `equipment_label` bzw. `label_sheet` wählen. Für den veröffentlichten Einsatzbericht `incident_pdf`, für einen Monat `calendar_ics`, für Leihschein oder Reparaturzettel `loan_pdf` oder `repair_pdf`. Nur Links der gewählten App anbieten. Keine Sitzung übernehmen. Vor Import oder Export Wache und Auswahl in der App prüfen lassen. Der Link belegt keinen Download, Import oder Versand.
+
+## Wiederholungen, Dateien und Rundmail
+
+- Mit `pruefung_recurring_training` nachsehen, welche Wiederholungen für das Mitglied erfasst werden. Mit `recurring_training` genau eine Pflicht und ggf. den bestätigten Funktionsbeginn ändern. Ausschalten beendet die Überwachung. Es erteilt keine Qualifikation.
+- Über `pruefung_course_certificates` Bescheinigungen je Mitglied und über `pruefung_site_documents` sichtbare Objektdateien suchen. Mit Objekt- und Berichts-ID den Link zum Begehungsbericht anbieten. Nur zum Öffnen in der angemeldeten App.
+- Vor einer Verteileränderung Entwurf, Anhänge und Gruppen prüfen. Mit `mail_audience` den vollständigen Empfängerkreis und ggf. Antwortmodus zeigen. Einen Wechsel auf die gesamte Wache ausdrücklich klären. `pruefung_mail_attachments` listet Anhänge. Mit `mail_attachment` nur die bereitgestellte PDF-, JPEG- oder PNG-Datei bis 2 MiB anhängen. Keine Empfänger anschreiben. `pruefung_reminder_preview` zeigt ein Beispiel und den Verlauf. Ein Beispiel ist keine tatsächliche Zustellung.
+
+## Vorschau und Bestätigung der 51 Wachenaufgaben
 
 | Aufgabe | OAuth für die angegebene Suche | Vorschau | Speichern | OAuth für die Änderung |
 | --- | --- | --- | --- | --- |
@@ -92,10 +125,32 @@ Zeiten für Wachenaufgaben in Europe/Berlin verwenden. Relative Tage auf das akt
 | document_change | `pruefung.documents.manage` | `pruefung_prepare_document_change` | `pruefung_save_document_change` | `pruefung.documents.manage` |
 | document_upload | `pruefung.documents.manage` | `pruefung_prepare_document_upload` | `pruefung_save_document_upload` | `pruefung.documents.upload` |
 | document_deletion | `pruefung.documents.read` | `pruefung_prepare_document_deletion` | `pruefung_save_document_deletion` | `pruefung.documents.delete` |
+| vehicle_load | `pruefung.inventory.read` | `pruefung_prepare_vehicle_load` | `pruefung_save_vehicle_load` | `pruefung.fleet.load` |
+| vehicle_profile | `pruefung.fleet.profile` | `pruefung_prepare_vehicle_profile` | `pruefung_save_vehicle_profile` | `pruefung.fleet.profile` |
+| maintenance_type | `pruefung.inventory.read` | `pruefung_prepare_maintenance_type` | `pruefung_save_maintenance_type` | `pruefung.maintenance.setup` |
+| maintenance_change | `pruefung.maintenance.history` | `pruefung_prepare_maintenance_change` | `pruefung_save_maintenance_change` | `pruefung.maintenance.setup` |
+| maintenance_run | `pruefung.maintenance.history` | `pruefung_prepare_maintenance_run` | `pruefung_save_maintenance_run` | `pruefung.maintenance.run` |
+| defect_repair | `pruefung.defects.history` | `pruefung_prepare_defect_repair` | `pruefung_save_defect_repair` | `pruefung.defects.repair` |
+| site_contact | `pruefung.prevention.contacts` | `pruefung_prepare_site_contact` | `pruefung_save_site_contact` | `pruefung.prevention.contacts` |
+| site_change | `pruefung.prevention.read` | `pruefung_prepare_site_change` | `pruefung_save_site_change` | `pruefung.prevention.sites` |
+| site_followup | `pruefung.prevention.findings` | `pruefung_prepare_site_followup` | `pruefung_save_site_followup` | `pruefung.prevention.findings` |
+| my_contact | `pruefung.personal.contact` | `pruefung_prepare_my_contact` | `pruefung_save_my_contact` | `pruefung.personal.contact` |
+| my_emergency_contact | `pruefung.personal.emergency` | `pruefung_prepare_my_emergency_contact` | `pruefung_save_my_emergency_contact` | `pruefung.personal.emergency` |
+| division_contact | `pruefung.directory.read` | `pruefung_prepare_division_contact` | `pruefung_save_division_contact` | `pruefung.directory.edit` |
+| training_record | `pruefung.training.records` | `pruefung_prepare_training_record` | `pruefung_save_training_record` | `pruefung.training.correct` |
+| incident_credit | `pruefung.incidents.read` | `pruefung_prepare_incident_credit` | `pruefung_save_incident_credit` | `pruefung.training.correct` |
+| member_wear | – | `pruefung_prepare_member_wear` | `pruefung_save_member_wear` | `pruefung.wear.record` |
+| clothing_batch | `pruefung.kit.stock` | `pruefung_prepare_clothing_batch` | `pruefung_save_clothing_batch` | `pruefung.kit.distribute` |
+| clothing_target | `pruefung.kit.stock` | `pruefung_prepare_clothing_target` | `pruefung_save_clothing_target` | `pruefung.kit.distribute` |
+| clothing_order | `pruefung.kit.stock` | `pruefung_prepare_clothing_order` | `pruefung_save_clothing_order` | `pruefung.kit.procure` |
+| clothing_item | `pruefung.kit.stock` | `pruefung_prepare_clothing_item` | `pruefung_save_clothing_item` | `pruefung.kit.items` |
+| recurring_training | `pruefung.training.recurring` | `pruefung_prepare_recurring_training` | `pruefung_save_recurring_training` | `pruefung.training.recurring` |
+| mail_audience | `pruefung.mail.edit` | `pruefung_prepare_mail_audience` | `pruefung_save_mail_audience` | `pruefung.mail.audience` |
+| mail_attachment | `pruefung.mail.attach` | `pruefung_prepare_mail_attachment` | `pruefung_save_mail_attachment` | `pruefung.mail.attach` |
 
 Für die Gerätesuche über die Kennung dient `pruefung_get_equipment`. Eine bereits eindeutig bekannte Geräte-ID kann direkt für die Vorschau genutzt werden. Für die zulässigen Veranstaltungsgruppen gilt `pruefung.events.create`.
 
-Bei diesen Paaren erst nach ausdrücklicher Bestätigung der aktuellen Vorschau speichern. Den unveränderten `review_token` und `confirmed: true` senden. Nur bei `document_upload` zusätzlich dieselben unveränderten Dateidaten in `content_base64` übergeben. Das Token ist zehn Minuten gültig. Niemals an den Chat ausgeben. Diese Parameter gelten ausschließlich für diese 28 Zeilen. Die Berechtigung zur Aufgabe hängt zusätzlich von der aktuellen Wache und dem konkreten Datensatz ab.
+Bei diesen Paaren erst nach ausdrücklicher Bestätigung der aktuellen Vorschau speichern. Den unveränderten `review_token` und `confirmed: true` senden. Nur bei `document_upload` und `mail_attachment` zusätzlich dieselben unveränderten Dateidaten in `content_base64` übergeben. Das Token ist zehn Minuten gültig. Niemals an den Chat ausgeben. Diese Parameter gelten ausschließlich für diese 51 Zeilen, einschließlich `incident_credit`. Die Berechtigung zur Aufgabe hängt zusätzlich von der aktuellen Wache und dem konkreten Datensatz ab.
 
 ## Register
 

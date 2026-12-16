@@ -45,7 +45,7 @@ Antwortfelder: `draft_id`, `received`, `outstanding`, `warnings`. Noch fehlende 
 
 ### Geräteverwaltung
 
-Diese Werkzeuge verlangen `pruefung.equipment.manage`, aktuelle Stationsadministration, Schreib-Entitlement und den serverseitigen Schreibschalter. Sie verleihen **keine** Prüfqualifikation.
+Diese Werkzeuge verlangen `pruefung.equipment.manage`, Schreibzugriff und den serverseitigen Schreibschalter. Bei OAuth dürfen auch für die Gerätepflege eingeteilte Kräfte Geräte anlegen und bearbeiten. Planänderungen bleiben der Wachenverwaltung vorbehalten. Für eine Fahrzeugzuordnung den Ablauf zur Beladung im Wachendienst verwenden. Sie verleihen **keine** Prüfqualifikation.
 
 - `pruefung_create_equipment`: nur `category_code` erforderlich; optional `identifier` (sonst generiert), Hersteller, Modell, Seriennummer, Daten, Fahrzeug, Fach, Notizen. Legt weder Prüfung noch Plan an.
 - `pruefung_update_equipment`: `identifier` und die aktuelle `equipment_version` aus `pruefung_get_equipment` sind Pflicht; veraltete Versionen werden abgelehnt. Kategorie und Kennung sind unveränderlich.
