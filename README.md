@@ -4,6 +4,15 @@ Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](h
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
 
+## Neu in v0.5.0
+
+- Übungsfahrzeuge besetzen, Plätze tauschen und Übungsrollen getrennt von der Mindestbesatzung planen.
+- Fahrzeughistorie abrufen und erledigte Wartungen oder Reparaturen dokumentieren.
+- Mitglieder aufnehmen, Gruppen und Abteilungen verwalten, Kontaktdaten und belegte Nachweise ändern.
+- Dokumente öffnen, privat ablegen, zuordnen und gezielt freigeben. Für Dateiinhalt und endgültiges Löschen gelten eigene Freigaben.
+
+Die neuen Abläufe sind zuerst in Preprod verfügbar. Nur die benötigten OAuth-Rechte neu freigeben. Für eine reine Dokumentensuche genügt die bisherige Freigabe. Dateiübertragungen bis 2 MiB setzen einen Client mit geeigneter Dateiverarbeitung voraus. Alternativ die Anmeldelinks der App verwenden.
+
 ## Fahrzeug reservieren
 
 „Reserviere den MTW am 18.12.2026 von 18 bis 21 Uhr für den Übungsdienst.“ Der Skill prüft die Belegung, zeigt die Buchung und wartet auf deine Bestätigung. Eine Einladung blockiert kein Fahrzeug. Für Buchungen in Preprod brauchst du die Adminrolle der Wache, Schreibzugriff und die OAuth-Freigabe „Fahrzeuge reservieren“ (`pruefung.bookings.manage`). Bestehende Verbindungen bei Bedarf neu autorisieren. Ein Skill-Update erweitert keine Rechte.

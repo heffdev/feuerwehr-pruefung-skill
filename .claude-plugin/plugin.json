@@ -1,8 +1,8 @@
 {
   "name": "feuerwehr-pruefung",
   "displayName": "Feuerwehr-Prüfung · Wachendienst und Einsätze",
-  "version": "0.4.0",
-  "description": "Deutschsprachige Abläufe für Wachendienst, Fahrzeugreservierungen, Übungen, Einsatzentwürfe, Fahrtenbuch und Geräteprüfungen mit dem verbundenen Feuerwehr-Prüf-App MCP-Connector.",
+  "version": "0.5.0",
+  "description": "Deutschsprachige Abläufe für Wachendienst, Fahrzeugservice, Übungsbesatzung, Mitglieder, Dokumente, Fahrzeugreservierungen, Übungen, Einsatzentwürfe, Fahrtenbuch und Geräteprüfungen mit dem verbundenen Feuerwehr-Prüf-App MCP-Connector.",
   "license": "MIT",
   "author": {
     "name": "heffdev"
