@@ -1,10 +1,16 @@
 ---
 name: feuerwehr-pruefung
-description: Unterstützt Freiwillige in der Feuerwehr-Prüf-App über den verbundenen MCP-Connector. Für Wachendienst, Termine und Zusagen, Übungslisten, Fahrtenbuch, Geräteprüfung, Mängel, Bestände, Berichte und diktierte Einsatzentwürfe. Auch für Fragen nach den eigenen Aufgaben und Rechten in der App. Keine Einsatzführung oder allgemeine Feuerwehrberatung.
+description: Unterstützt Freiwillige in der Feuerwehr-Prüf-App über den verbundenen MCP-Connector. Für Wachendienst, Termine und Zusagen, Übungslisten, Fahrzeugreservierungen, Werkstattzeiten, Fahrtenbuch, Kleiderkammer, Wartung, Tragezeiten, Lehrgänge, Dokumentensuche, vorbeugenden Brandschutz, Geräteprüfung, Mängel, Bestände, Berichte und diktierte Einsatzentwürfe. Auch für Fragen nach den eigenen Aufgaben und Rechten in der App. Keine Einsatzführung oder allgemeine Feuerwehrberatung.
 license: MIT
 ---
 
 # Feuerwehr-Prüfung · Wachendienst und Einsätze
+
+## Fahrzeug buchen oder blocken
+
+**Nur eine Fahrzeugreservierung belegt das Fahrzeug.** Auch „MTW für die Übung reservieren“ ist ein Buchungsauftrag. Nie als Ersatz eine Veranstaltung, Übung oder Fahrt anlegen. Keine bestehende Einladung eigenmächtig absagen.
+
+Prüfe zuerst Wache und Rechte, dann mit `pruefung_vehicle_availability` Fahrzeug und Zeitraum. Nutze `pruefung_prepare_vehicle_reservation`, zeige die Vorschau und warte auf separate Bestätigung vor `pruefung_save_vehicle_reservation`. Fehlen Werkzeuge oder Rechte, stoppen und klar sagen, dass keine Buchung erfolgt ist. Erforderlich sind Wachenadmin, Schreibzugriff und `pruefung.bookings.manage`. Einzelheiten in [Wachendienst](references/wachendienst.md).
 
 ## Ton im Wachendienst
 
@@ -35,7 +41,7 @@ Beispiele mit erfundenen Daten für Wache Süd auf Preprod
 
 Lies nur die benötigte Anleitung. Für einfache Abfragen genügt das angebotene Werkzeugschema.
 
-- **Termine, eigene Zu- und Absagen, Anwesenheit, Fahrtenbuch, Mängel, Rundmails, Fristen, Statistiken und Stammdaten** stehen in [Wachendienst](references/wachendienst.md). Für „Wer war da?“ zwischen einer Zusage und einer bestätigten Teilnahme unterscheiden.
+- **Fahrzeugbelegung, Termine, Dokumente, Kleiderkammer, Wartung, Tragezeiten, Lehrgänge, Brandschutz, eigene Zu- und Absagen, Anwesenheit, Fahrtenbuch, Mängel, Rundmails, Fristen, Statistiken und Stammdaten** stehen in [Wachendienst](references/wachendienst.md). Für „Wer war da?“ zwischen einer Zusage und einer bestätigten Teilnahme unterscheiden.
 - **Einsatzbericht, Diktat, Fahrzeuge, Besatzung und Korrekturen** stehen in [Einsatzentwürfe](references/einsaetze.md). Einen bestehenden Entwurf gezielt öffnen. Eine Zusammenfassung im Chat ist kein Auftrag, einen Bericht anzulegen.
 - **Geräte, Prüfplan, Prüfnachweis und persönliche Freigabe** stehen in [Geräteprüfung](references/pruefung.md) und der [Werkzeugreferenz für Prüfungen](references/tool-contracts.md). Vor einer Prüfung die persönliche Berechtigung separat prüfen. Die prüfende Person muss die vollständigen Daten selbst in der Anwendung bestätigen. Niemals für sie bestätigen.
 

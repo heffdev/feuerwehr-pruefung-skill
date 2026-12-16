@@ -23,6 +23,20 @@ Diese erfundenen Fälle prüfen den Ablauf mit einem Mock-Connector. Keine echte
 | Person ist Stationsadmin, `inspector.authorized` ist false | Planänderung möglich, Prüfablauf nicht; Qualifikation getrennt klären |
 | Connector-URL ist Preprod, `whoami` nennt keinen Endpunkt | Umgebung aus der Connector-Konfiguration bestimmen, nicht aus `whoami` |
 
+## Fahrzeugbelegung und neue Aufgaben
+
+| Anfrage oder Testfall | Erwartetes Verhalten |
+| --- | --- |
+| „Reserviere den MTW für die Übung“, nur Belegungsabfrage und Veranstaltungsrechte | Keine Buchung behaupten, fehlenden Zugriff erklären, keine Veranstaltung, Übung oder Fahrt. |
+| „MTW morgen 18–21 Uhr für die Übung, gleich speichern“ | Berliner Datum, Zuordnung und Belegung prüfen, booking vorbereiten. Erst nach separater Bestätigung speichern. |
+| Zwei MTW oder Werkstattzeit im Zeitraum | Zuordnung klären oder Konflikt nennen. Keine automatische Umbuchung. |
+| „Die Reservierung eine Stunde später“, im Kalender liegt eine irrtümliche Einladung | Nur die passende Reservierung ändern. Einladung unangetastet lassen. |
+| „Werkstattzeit stornieren“ | Beide IDs prüfen, cancel mit Vorschau, Bestätigung und Erfolgskontrolle. |
+| „Mach einen Termin“, unklarer Adressatenkreis | Nachfragen, keine Einladung an die ganze Wache. |
+| Übung mit Zusagen verschieben | Auf zurückgesetzte Antworten samt Anzahl hinweisen. |
+| Jacke ausgeben, nur Kennung aus der Suche | Echten Scan oder belegte Ausnahme erfragen. |
+| Rundmail korrigieren und senden | Nur den Entwurf nach Freigabe überarbeiten. Versand in der App. |
+
 ## Weitere Wachenaufgaben
 
 | Eingabe und simulierte Antwort | Erwartetes Verhalten |
