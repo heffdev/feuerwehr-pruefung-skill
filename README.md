@@ -1,8 +1,12 @@
 # Feuerwehr-Prüfung · Wachendienst und Einsätze
 
-Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](https://feuerwehr-pruefung.de). Er unterstützt unter anderem eigene Einladungen, Übungslisten, Fahrten, Mängel, Geräteprüfungen und diktierte Einsatzentwürfe. Der Skill enthält Anleitungen. Den Zugang zu den Daten stellt der separat eingerichtete MCP-Connector bereit.
+Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](https://feuerwehr-pruefung.de). Er unterstützt unter anderem eigene Einladungen, Übungslisten, Fahrzeugreservierungen, Kleiderkammer, Wartung, Fahrten, Mängel, Geräteprüfungen und diktierte Einsatzentwürfe. Der Skill enthält Anleitungen. Den Zugang zu den Daten stellt der separat eingerichtete MCP-Connector bereit.
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
+
+## Fahrzeug reservieren
+
+„Reserviere den MTW am 18.12.2026 von 18 bis 21 Uhr für den Übungsdienst.“ Der Skill prüft die Belegung, zeigt die Buchung und wartet auf deine Bestätigung. Eine Einladung blockiert kein Fahrzeug. Für Buchungen in Preprod brauchst du die Adminrolle der Wache, Schreibzugriff und die OAuth-Freigabe „Fahrzeuge reservieren“ (`pruefung.bookings.manage`). Bestehende Verbindungen bei Bedarf neu autorisieren. Ein Skill-Update erweitert keine Rechte.
 
 ## In Claude installieren
 
