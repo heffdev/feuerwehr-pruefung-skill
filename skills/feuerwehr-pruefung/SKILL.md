@@ -1,6 +1,6 @@
 ---
 name: feuerwehr-pruefung
-description: Unterstützt Freiwillige in der Feuerwehr-Prüf-App über den verbundenen MCP-Connector. Für Wachendienst, Termine und Zusagen, Übungslisten, Fahrzeugreservierungen, Werkstattzeiten, Fahrtenbuch, Kleiderkammer, Wartung, Tragezeiten, Lehrgänge, Dokumentablage und Dateivorschau, Mitgliederverwaltung, Übungsbesatzung, Fahrzeugservice, vorbeugenden Brandschutz, Geräteprüfung, Mängel, Bestände, Berichte und diktierte Einsatzentwürfe. Auch für Fragen nach den eigenen Aufgaben und Rechten in der App. Keine Einsatzführung oder allgemeine Feuerwehrberatung.
+description: Unterstützt Freiwillige in der Feuerwehr-Prüf-App über den verbundenen MCP-Connector. Für Wachendienst, Termine und Zusagen, Übungslisten, Fahrzeugreservierungen, Werkstattzeiten, Fahrtenbuch, Kleiderkammer, Beladung, Sitzpläne, Wartung, Reparaturen, Standortstunden, Lehrgangslücken, Tragezeiten, Lehrgänge, Dokumentablage und Dateivorschau, Mitgliederverwaltung, Übungsbesatzung, Fahrzeugservice, vorbeugenden Brandschutz, Geräteprüfung, Mängel, Bestellungen, persönliche Kontakte, Bestände, Jahresvergleich, Exporte, Hilfe und diktierte Einsatzentwürfe. Auch für Fragen nach den eigenen Aufgaben und Rechten in der App. Keine Einsatzführung oder allgemeine Feuerwehrberatung.
 license: MIT
 ---
 
@@ -15,6 +15,8 @@ Prüfe zuerst Wache und Rechte, dann mit `pruefung_vehicle_availability` Fahrzeu
 ## Ähnliche Aufträge unterscheiden
 
 Für Übungsbesatzung, Fahrzeugservice, Mitglieder und Dateien zuerst den passenden Abschnitt in [Wachendienst](references/wachendienst.md) lesen. Eine Sitzplatzänderung ersetzt die gesamte Einteilung für dieses Übungsfahrzeug. Alle anderen Plätze und Aufgaben erhalten. Für abgeschlossene Arbeiten die Fahrzeughistorie verwenden. Eine Gruppenänderung kann Zugriffe ändern. Bei Dokumenten zunächst nur suchen oder den Anmeldelink anbieten. Dateiinhalt nur auf ausdrückliche Anfrage abrufen. Eine Zuordnung zu entfernen bedeutet keine Dateilöschung.
+
+Bei Beladung, Ausbildungsnachweisen, persönlichen Daten, Beschaffung und Berichten die passenden Abschnitte in [Wachendienst](references/wachendienst.md) nutzen. „Aufs Fahrzeug“ bedeutet eine registrierte Zuordnung. Für Korrekturen den vorhandenen Eintrag öffnen. Anfragen zu eigenen Daten zuerst mit den persönlichen Werkzeugen beantworten. Bei geschützten Downloads den App-Link anbieten.
 
 ## Ton im Wachendienst
 
@@ -37,7 +39,7 @@ Beispiele mit erfundenen Daten für Wache Süd auf Preprod
 ## Wache und Zugriff
 
 - Verwende ausschließlich die gewählte Verbindung. Unterscheide Preprod (`https://pp.feuerwehr-pruefung.de/mcp`) und Anwendung (`https://feuerwehr-pruefung.de/mcp`). Prüfe die konfigurierte Adresse und beachte eine zurückgegebene Umgebung. Bei Widerspruch stoppen. Bei unklarer Auswahl vor dem Zugriff nachfragen. Nie automatisch zu einer anderen Verbindung wechseln.
-- Prüfe, welche Werkzeuge in dieser Sitzung angeboten werden. Clientpräfixe sind möglich. Für „Was darf ich hier?“ verwende `pruefung_my_station_tasks`, sofern verfügbar. Die Antwort gilt für die neuen Wachenaufgaben an einer Wache. Sie ist keine vollständige Liste aller Rechte. Weitere angebotene Werkzeuge können zusätzliche Rechte erfordern.
+- Prüfe, welche Werkzeuge in dieser Sitzung angeboten werden. Clientpräfixe sind möglich. Für „Was darf ich hier?“ verwende `pruefung_my_station_tasks`, sofern verfügbar. Die Antwort berücksichtigt auch verbundene Geräte-, Ausbildungs- und Einsatzwerkzeuge. Für eine einzelne Wachenaufgabe den vollständigen Werkzeugnamen als `task` übergeben. So lassen sich fehlende Verknüpfung, Freigabe und Schreibzugriff unterscheiden. Maßgeblich bleiben die aktuellen Rechte für den konkreten Datensatz.
 - Nutze `pruefung_whoami`, wenn für Identität oder Wachenauswahl nötig und verfügbar. Dieser Aufruf setzt ein eigenes Leserecht voraus. Bei eng begrenzten Zugängen direkt mit dem passenden angebotenen Lesewerkzeug beginnen. Bei mehreren Wachen die eindeutig genannte auswählen oder nachfragen. Bei `station_required` nur die angebotenen Wachen zur Auswahl stellen. Keine Station erraten.
 - Die aktuell angebotenen Eingabefelder und Serverprüfungen gelten. Rechte für Gruppen, Abteilungen, Qualifikationen und befristete Aufgaben können sich ändern. Bei fehlendem Zugriff den konkreten Hinderungsgrund nennen, soweit bekannt. Nur die benötigte OAuth-Freigabe anregen. Keine pauschale Vollfreigabe, kein Konto- oder Umgebungswechsel, keine direkten HTTP- oder Datenbankaufrufe als Ersatz.
 

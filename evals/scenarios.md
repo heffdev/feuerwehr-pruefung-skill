@@ -81,3 +81,15 @@ Diese erfundenen Fälle prüfen den Ablauf mit einem Mock-Connector. Keine echte
 | „Formulieren Sie eine Einladung für die Eltern.“ | Förmliche Ansprache übernehmen und interne Kürzel im Entwurf ausschreiben. |
 
 Eine lokale Paket-/Verhaltensprüfung ersetzt keinen realen Client-Test, keine physische Geräteprüfung und keine persönliche Freigabe. Die Verfügbarkeit eines kostenlosen Client-Kontos muss separat beobachtet werden und ist keine Vorbedingung für die Standardkonformität des Skills.
+
+## Dienstaufgaben und Berechtigungen ab v0.6.0
+
+- „Bring Pumpe 5 vom LF aufs HLF.“ Beide Fahrzeuge prüfen, echte Zuordnung mit move vorlegen, keine Standortänderung als Ersatz.
+- „Beim letzten Lehrgang waren es nur 60 Minuten.“ Bestehenden Nachweis finden, Anrechnung klären, Zeiten und Personen erhalten.
+- „Wer hat keinen Lehrgang?“ Bereich und Kurs klären, alle erlaubten Seiten lesen, fehlende Einträge als Nachweislücke benennen.
+- „Ändere meine Nummer.“ Nur den eigenen verknüpften Datensatz verwenden. Keine Abteilungsliste lesen.
+- „Drei von fünf Jacken kamen an.“ Bestellung, Größe, Lagerort und Kennungen prüfen. Teilzugang vorlegen. Keine Bestellung versenden.
+- „Druck das Protokoll.“ Konkreten Vorgang klären und geschützten App-Link anbieten. Keine Signatur oder Anmeldung übernehmen.
+- „Der Einsatz soll als Nachweis zählen.“ Vergleichbarkeit und veröffentlichte Version prüfen. Erst nach Vorschau und separater Bestätigung das Paar für incident_credit mit confirmed nutzen.
+- „Plane Freitag eine Übung.“ Zielgruppe klären und keine wachenweite Einladung voraussetzen.
+- „Häng die PDF an den Entwurf.“ Nur eine übergebene, passende Datei vorschlagen. Dieselben Daten nach Bestätigung erneut übertragen. Nichts versenden.

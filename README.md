@@ -4,14 +4,14 @@ Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](h
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
 
-## Neu in v0.5.0
+## Neu in v0.6.0
 
-- Übungsfahrzeuge besetzen, Plätze tauschen und Übungsrollen getrennt von der Mindestbesatzung planen.
-- Fahrzeughistorie abrufen und erledigte Wartungen oder Reparaturen dokumentieren.
-- Mitglieder aufnehmen, Gruppen und Abteilungen verwalten, Kontaktdaten und belegte Nachweise ändern.
-- Dokumente öffnen, privat ablegen, zuordnen und gezielt freigeben. Für Dateiinhalt und endgültiges Löschen gelten eigene Freigaben.
+- Geräte suchen, auf Fahrzeuge verlasten, Sitzpläne pflegen und Wartungen, Reparaturen sowie Begehungen dokumentieren.
+- Eigene Kontakte ändern, Ausbildungsnachweise korrigieren, Standortstunden und Fristen prüfen.
+- Kleiderausgaben bündeln, Bedarf prüfen und Teillieferungen erfassen.
+- Jahresberichte vergleichen, Hilfe durchsuchen und geschützte Links zu Originaldokumenten und Datenübernahme öffnen.
 
-Die neuen Abläufe sind zuerst in Preprod verfügbar. Nur die benötigten OAuth-Rechte neu freigeben. Für eine reine Dokumentensuche genügt die bisherige Freigabe. Dateiübertragungen bis 2 MiB setzen einen Client mit geeigneter Dateiverarbeitung voraus. Alternativ die Anmeldelinks der App verwenden.
+Die neuen Abläufe sind zuerst in Preprod verfügbar. Nur die benötigten Aufgaben neu freigeben. Die App prüft Wache, Funktion, Gruppe und Datensatz bei jedem Vorgang. Eine Vorschau erfordert vor dem Speichern eine eigene Bestätigung. Prüfungsfreigabe, Versand, Import und Wiederherstellung bleiben in der App.
 
 ## Fahrzeug reservieren
 
