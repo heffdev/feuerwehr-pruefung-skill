@@ -4,7 +4,13 @@ Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](h
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
 
-## Neu in v0.6.0
+## Neu in v0.7.0
+
+- Eigene Erreichbarkeit, Kontaktpflege in der Jugendfeuerwehr und wachenweite Verwaltung gezielt unterscheiden.
+- Mitglieder direkt in der Kleiderkammer suchen. Größen, persönliches Soll und Ausgaben im zugewiesenen Bereich bearbeiten.
+- Bei fehlenden Rechten oder einem Gruppenwechsel stoppen und den Speicherstand klar benennen.
+
+## Bisherige Funktionen
 
 - Geräte suchen, auf Fahrzeuge verlasten, Sitzpläne pflegen und Wartungen, Reparaturen sowie Begehungen dokumentieren.
 - Eigene Kontakte ändern, Ausbildungsnachweise korrigieren, Standortstunden und Fristen prüfen.
