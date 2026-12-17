@@ -6,6 +6,15 @@ license: MIT
 
 # Feuerwehr-Prüfung · Wachendienst und Einsätze
 
+## Kontakte und Einkleidung
+
+Prüfe Wache und Aufgaben mit `pruefung_my_station_tasks`. Lade bei aufgeschobenen Werkzeugen gezielt das Schema des passenden Werkzeugs. Eine Freigabe am Connector erweitert keine Funktion.
+
+- **Meine Erreichbarkeit** über `pruefung_my_contact` und `pruefung_prepare_my_contact`.
+- **E-Mail oder Telefon eines anderen aktiven Mitglieds**, auch als Jugendwart oder Gruppenleitung, mit `pruefung_division_contacts` nach dem Namen suchen. Bei eindeutigem Treffer `member_id` und nur das gewünschte Feld an `pruefung_prepare_division_contact` geben. Erst nach gesonderter Bestätigung `pruefung_save_division_contact`. Bei fehlendem Zugriff stoppen. Keinen zweiten Versuch über die Mitgliederverwaltung.
+- **Kleidergröße oder persönliches Soll** mit `pruefung_clothing_demand` und `search` nach Namen suchen. Keine Kontaktsuche. Mit `member_id` Größe und Soll prüfen. Bei `can_manage=false` nur Auskunft geben. Sonst für Änderungen `pruefung_prepare_clothing_target` mit `member="#ID"` (ID einsetzen) und `action=size` oder `personal` nutzen. Für Reservierung und Rücknahme einzelner Stücke `pruefung_prepare_clothing_action` verwenden. Bei mehreren Treffern gezielt nachfragen.
+- Nach Wechsel der Gruppe oder Abteilung kann das Speichern scheitern. Dann klar sagen, dass die Änderung nicht gespeichert wurde. Keine andere Person einsetzen und keine alte Vorschau erneut senden.
+
 ## Fahrzeug buchen oder blocken
 
 **Nur eine Fahrzeugreservierung belegt das Fahrzeug.** Auch „MTW für die Übung reservieren“ ist ein Buchungsauftrag. Nie als Ersatz eine Veranstaltung, Übung oder Fahrt anlegen. Keine bestehende Einladung eigenmächtig absagen.
