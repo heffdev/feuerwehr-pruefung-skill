@@ -67,6 +67,13 @@ Pflicht: `identifier`, `equipment_version`, `plan_version`, `profile`, `manufact
 
 Wenn das Schema `setup_templates` anbietet, kann die Stationsverwaltung je zulässiger Prüfart einen Text für den Aufbau hinterlegen. Weggelassene Einträge bleiben bei gleicher Bauart erhalten. Ein leerer Text schaltet den Vorschlag ab, `null` stellt den Standard wieder her. Auch dafür den vollständigen Plan samt Vorlagenänderung vorlegen und ausdrücklich bestätigen lassen.
 
+### `pruefung_discard_inspection_draft`
+
+- Voraussetzung sind `pruefung.write`, aktives Schreibrecht, Rolle Prüfer oder Admin und aktuelle Beauftragung für Gerät und Prüfart. Auch Admins können nur eigene Entwürfe verwerfen. Die Wache ergibt sich aus dem Entwurf.
+- Nur `draft_id` liefert `discarded: false`, `preview` und `discard_version`. Die Vorschau enthält `station_name`, `identifier`, `inspection_kind`, `created_at` und `saved_items`.
+- Nach Bestätigung dieselbe `draft_id`, `confirm: true` und die unveränderte `discard_version` senden. Nur `discarded: true` bedeutet Erfolg. Änderungen machen die Vorschau ungültig.
+- Auch abgelaufene eigene Entwürfe ohne Unterschriftsnamen, Freigabe, Einreichung und Nachweise sind zulässig. Keine Sammellöschung. Es gibt keinen Ersatzaufruf auf älteren Servern.
+
 ### Persönliche Freigabe
 
 Nur die vom Werkzeug gelieferte `confirmation_url` mit geprüftem Anwendungshost, Pfad und Entwurfs-ID anzeigen. Keinen Freigabelink konstruieren. Die Person bestätigt selbst mit ihrer Anwendungssitzung. Es gibt kein MCP-Werkzeug zum Erzeugen dieser Freigabe. Keine automatisierte Anmeldung oder Bestätigung durch den Agenten.
