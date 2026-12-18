@@ -11,6 +11,7 @@ Diese Anleitung behandelt die Geräte- und Prüfwerkzeuge. Die im verbundenen Cl
 | `pruefung_whoami` | keine | Aktuelle Person (`user.full_name`), Mitgliedschaften, Scopes und Entitlement; keine Schreibfreigabe allein daraus ableiten |
 | `pruefung_list_due` | optional `station_id`, `within_days` 0–365, `category`, `limit` 1–50, `offset` | Fällige Geräte; begrenzt paginieren, Kategoriecode aus dem Kontext verwenden |
 | `pruefung_get_equipment` | `identifier`; optional `station_id` | Gerät, Plan oder `plan:null`, Berechtigung und historischer Kontext |
+| `pruefung_get_inspection_readiness` | `identifier`, optional `station_id` und je nach Schema `inspection_kind` | `ready`, `blockers`, Prüfart und verfügbare Vorschläge. Offener Anlass vor eindeutiger Fälligkeit. |
 | `pruefung_get_checklist` | `identifier`; optional `station_id`, `inspection_kind` | Autoritative Legacy-/Compliance-Checkliste einschließlich Checksumme, Metadaten und Anforderungen |
 | `pruefung_get_history` | `identifier`; optional `station_id`, `limit` 1–50 | Historische Prüfungen und vorhandene Evidenzhashes; kein `offset`-Argument |
 | `pruefung_list_equipment_categories` | keine | Gültige Kategoriecodes und Bezeichnungen für Anlagen; `legacy_interval_months` ist nur ein Altbestands-Standard, kein Prüfplan oder Compliance-Intervall |
@@ -18,7 +19,7 @@ Diese Anleitung behandelt die Geräte- und Prüfwerkzeuge. Die im verbundenen Cl
 
 `candidate_profiles` und `schedule_limits[].maximum_months` sind Optionen und Grenzen, keine Empfehlung und keine Festlegung. Ein Kategoriename oder Gerätename begründet kein Profil. `current_plan: []` und `plan: null` bedeuten „kein Plan konfiguriert“.
 
-Prüfarten: `regular`, `load`, `initial`, `event`. Historische Zeitstempel oder Nachweise können fehlen; fehlende Daten nicht ergänzen. Ein lesbares Legacy-Template garantiert keinen für eine neue Compliance-Prüfung gültigen Plan.
+Prüfarten je nach Schema und Profil sind `regular`, `load`, `initial`, `event`, `special`, `main` und `general`. Historische Zeitstempel oder Nachweise können fehlen; fehlende Daten nicht ergänzen. Ein lesbares Legacy-Template garantiert keinen für eine neue Compliance-Prüfung gültigen Plan.
 
 ## Schreibwerkzeuge
 
@@ -26,7 +27,9 @@ Nur verfügbar, wenn der Server Schreibfunktionen aktiviert und der angemeldete 
 
 ### `pruefung_start_inspection`
 
-Erforderlich: `identifier`, `inspection_kind`. Optional: `station_id`, `client` als Objekt. Erzeugt nur einen Entwurf, keine abgeschlossene Prüfung. Die Antwort liefert `draft_id`, `expires_at` und `checklist` mit `checksum` sowie den anzuwendenden Punkten.
+Gerätekennung `identifier` angeben. Ohne ausdrückliche Prüfart `inspection_kind` nur weglassen, wenn das Schema dies erlaubt. Optional sind `station_id` und `client` als Objekt. Erzeugt nur einen Entwurf, keine abgeschlossene Prüfung. Die Antwort liefert `draft_id`, `expires_at` und `checklist` mit `checksum` sowie den anzuwendenden Punkten.
+
+Bei unterstützten Verbindungen enthält `defaults` die Prüfart, `plan_context`, den optionalen `setup_suggestion` und die optionale `scope_item_id`. Eine Vorgabe der Wache hat Vorrang. Den Aufbau erst nach Bestätigung als tatsächlich durchgeführt dokumentieren.
 
 ### `pruefung_set_results`
 
@@ -41,7 +44,7 @@ Zusätzliche vorbereitete Angaben: `result`, `procedure_evidence`, `signature_na
 
 Gesamtresultate: `ok`, `monitor`, `repair`, `retired`. Ein ausgefallener Pflichtpunkt kann eine strengere Entscheidung erfordern. Ein „reparieren“-Ergebnis nicht wählen, wenn die anwendbaren Regeln Aussonderung verlangen.
 
-Antwortfelder: `draft_id`, `received`, `outstanding`, `warnings`. Noch fehlende Angaben abarbeiten. Es gibt hier kein Feld `confirmation_url`.
+Prüfe `outstanding` und `warnings`. `confirmation_url` ist der Link zur persönlichen Prüfung, kein Freigabestatus. Bei neuen Verbindungen kann der bestätigte Aufbau schon ohne Gesamtresultat gespeichert werden. Für reine Ergänzungen ist `results: []` zulässig. `scope_notes` bleibt bei einer Neuberechnung erhalten. Bei `scope_summary.mode` sind `pending`, `automatic` und `manual` möglich. Bei `review_required` erst die Prüfperson entscheiden lassen, dann mit `scope_action: "keep"` den eigenen Text behalten oder mit `scope_action: "refresh"` ersetzen. Keine Textantwort im selben Aufruf mitschicken.
 
 ### Geräteverwaltung
 
@@ -62,9 +65,11 @@ Pflicht: `identifier`, `equipment_version`, `plan_version`, `profile`, `manufact
 - `invalid_parameter` mit `parameter: schedules` heißt: die Menge der Zeitplanarten stimmt nicht mit dem Profil überein – fehlende und zusätzliche Arten werden gleich behandelt. `parameter: schedules.<art>` heißt: `months` oder `next_due` fehlt bzw. hat den falschen Typ.
 - Mögliche Fehler: `forbidden_role`, `feature_unavailable`, `plan_changed`, `equipment_changed`, `invalid_parameter`, `tier_limit_reached`.
 
+Wenn das Schema `setup_templates` anbietet, kann die Stationsverwaltung je zulässiger Prüfart einen Text für den Aufbau hinterlegen. Weggelassene Einträge bleiben bei gleicher Bauart erhalten. Ein leerer Text schaltet den Vorschlag ab, `null` stellt den Standard wieder her. Auch dafür den vollständigen Plan samt Vorlagenänderung vorlegen und ausdrücklich bestätigen lassen.
+
 ### Persönliche Freigabe
 
-Im bekannten Anwendungshost `/mcp-confirm-inspection.php?draft_id=…` öffnen. Die Person bestätigt selbst mit ihrer Anwendungssitzung. Es gibt kein MCP-Werkzeug zum Erzeugen dieser Freigabe. Keine automatisierte Anmeldung oder Bestätigung durch den Agenten.
+Nur die vom Werkzeug gelieferte `confirmation_url` mit geprüftem Anwendungshost, Pfad und Entwurfs-ID anzeigen. Keinen Freigabelink konstruieren. Die Person bestätigt selbst mit ihrer Anwendungssitzung. Es gibt kein MCP-Werkzeug zum Erzeugen dieser Freigabe. Keine automatisierte Anmeldung oder Bestätigung durch den Agenten.
 
 ### `pruefung_submit`
 

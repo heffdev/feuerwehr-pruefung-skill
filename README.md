@@ -4,6 +4,12 @@ Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](h
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
 
+## Neu in v0.8.0
+
+- Für eine Geräteprüfung die passende Prüfart und den Vorschlag zum Prüfaufbau aus dem verbundenen System abrufen.
+- Den letzten Prüfpunkt aus den erfassten Antworten zusammenfassen. Eigene Ergänzungen erhalten und Änderungen vor der persönlichen Freigabe prüfen.
+- Diese Funktionen setzen die erweiterten MCP-Werkzeuge voraus. Bei älteren Verbindungen bleibt die manuelle Erfassung verfügbar.
+
 ## Neu in v0.7.0
 
 - Eigene Erreichbarkeit, Kontaktpflege in der Jugendfeuerwehr und wachenweite Verwaltung gezielt unterscheiden.
