@@ -67,6 +67,12 @@ Pflicht: `identifier`, `equipment_version`, `plan_version`, `profile`, `manufact
 
 Wenn das Schema `setup_templates` anbietet, kann die Stationsverwaltung je zulässiger Prüfart einen Text für den Aufbau hinterlegen. Weggelassene Einträge bleiben bei gleicher Bauart erhalten. Ein leerer Text schaltet den Vorschlag ab, `null` stellt den Standard wieder her. Auch dafür den vollständigen Plan samt Vorlagenänderung vorlegen und ausdrücklich bestätigen lassen.
 
+### `pruefung_list_inspection_drafts`
+
+Nur lesend. Gleiche Berechtigungen wie beim Verwerfen. Bei mehreren Wachen `station_id` angeben. Optional nach `identifier` und `inspection_kind` filtern. `status` ist standardmäßig `open`, nur auf Wunsch `expired`. Pro Seite standardmäßig 10 Treffer, höchstens 50. Bei vorhandenem `next_offset` diesen als `offset` mit denselben Filtern übernehmen.
+
+Die Antwort enthält `station_name` und die Liste `drafts` mit `draft_id`, `identifier`, `inspection_kind`, `created_at`, `updated_at` und `saved_items`. Nur eigene verwerfbare Prüfentwürfe sind sichtbar. Die ID intern für die Vorschau verwenden. Die Suche liefert keine Bestätigungsversion.
+
 ### `pruefung_discard_inspection_draft`
 
 - Voraussetzung sind `pruefung.write`, aktives Schreibrecht, Rolle Prüfer oder Admin und aktuelle Beauftragung für Gerät und Prüfart. Auch Admins können nur eigene Entwürfe verwerfen. Die Wache ergibt sich aus dem Entwurf.

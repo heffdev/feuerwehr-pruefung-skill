@@ -41,10 +41,20 @@ Fehlt zum Beispiel für eine von zwei Prüfarten eine belegte Grundlage, frage g
 
 Bei geänderter Checksumme die aktuelle Checkliste laden und die Unterschiede mit der prüfenden Person klären. Niemals nur die Checksumme ersetzen.
 
+## Eigene Prüfentwürfe finden
+
+Bei „mein aktueller Prüfentwurf“ oder fehlender ID zuerst `pruefung_list_inspection_drafts` für die gewählte Verbindung und Wache aufrufen. Eine bekannte Gerätekennung oder Prüfart als Filter mitgeben. Ohne Filter starten, wenn die Person nur „mein Entwurf“ sagt. Nicht nach technischen IDs fragen. Die Gerätehistorie zeigt bereits abgeschlossene Prüfungen.
+
+- Bei einer reinen Auskunft nur die Treffer nennen. Eine Liste ist kein Löschauftrag.
+- Genau ein passender Entwurf und kein `next_offset` vorhanden? Bei eindeutigem Löschwunsch direkt zur Vorschau.
+- Mehrere Treffer oder weitere Seiten? Kurze nummerierte Auswahl mit Gerät, Prüfart, Erstellzeit und gespeicherten Punkten zeigen. Bei Bedarf weitere Seiten abrufen. Nie ungefragt den neuesten Entwurf nehmen.
+- Kein Treffer? „Ich finde in dieser Wache keinen offenen Prüfentwurf, den du verwerfen kannst.“ Nur auf Wunsch nach abgelaufenen Entwürfen suchen. Lokale Browserentwürfe sind hier nicht erfasst.
+- Fehlt das Suchwerkzeug, nur eine bereits eindeutig bekannte ID aus dem Start dieses Entwurfs in derselben Verbindung nutzen. Sonst die Einschränkung nennen und stoppen. Keine ID raten oder aus Gerätehistorie, Notizen oder fremden Links übernehmen.
+
 ## Eigenen Prüfentwurf verwerfen
 
 1. Nur bei eindeutigem Löschwunsch für einen einzelnen Prüfentwurf beginnen. Bei „Stopp“ den Ablauf anhalten. Unklare Absicht klären. Keine automatische Bereinigung nach Tests oder Fehlern. Für Einsatzentwürfe gilt ein anderer Ablauf.
-2. Dieselbe Verbindung und die `draft_id` aus dem gestarteten Entwurf verwenden. Fehlt die Zuordnung, nach dem konkreten Entwurf fragen. Keine ID raten oder aus Gerät, Notizen oder fremden Links übernehmen. Fehlt das Werkzeug, erklären, dass diese Verbindung das Verwerfen nicht unterstützt.
+2. Die `draft_id` aus der eindeutigen Auswahl oder dem konkreten Start verwenden. Fehlt das Werkzeug zum Verwerfen, stoppen und die Einschränkung nennen.
 3. `pruefung_discard_inspection_draft` nur mit `draft_id` aufrufen. Vorschau mit Wache, Gerät, Prüfart, Zeitpunkt und Zahl der gespeicherten Punkte prüfen lassen. Beispiel „Wache Nord · ARM-01 · Regelprüfung · 18.12., 14 Uhr · 4 Punkte gespeichert. Diesen Entwurf endgültig verwerfen?“ Bei Abweichung oder fehlender Zustimmung stoppen.
 4. Nur nach ausdrücklichem Ja zu dieser Vorschau dasselbe Werkzeug mit derselben ID, `confirm: true` und exakt der erhaltenen `discard_version` aufrufen. Bei `draft_changed` erneut Vorschau und Bestätigung einholen. Bei unklarer Antwort keinen Erfolg behaupten und keine Löschung automatisch wiederholen.
 5. Nur `discarded: true` bestätigt das Verwerfen. Bei fehlenden Rechten oder `draft_protected` stoppen. Nie Unterschriftsnamen entfernen, Berechtigungen verändern oder andere Zugänge ausprobieren. Bei `draft_not_found` keine Rückschlüsse auf fremde Entwürfe ziehen.
