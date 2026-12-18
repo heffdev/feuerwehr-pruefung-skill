@@ -4,7 +4,13 @@ Dieser deutschsprachige Skill hilft Freiwilligen mit der [Feuerwehr-Prüf-App](h
 
 Im Wachendienst antwortet der Skill kurz und kollegial. Er greift die Bezeichnungen der eigenen Wache auf und nennt bei Fristen zuerst Sperren und überfällige Prüfungen. Einsatzberichte bleiben sachlich. Vor einer Bestätigung zeigt er die vollständigen Angaben und Folgen der Änderung.
 
-## Neu in v0.8.0
+## Neu in v0.9.0
+
+„Verwirf meinen Prüfentwurf für ARM-01.“ Claude zeigt Wache, Gerät, Prüfart, Zeitpunkt und Anzahl der gespeicherten Punkte. Erst nach deiner Bestätigung verwirft Claude diesen einen Entwurf. Änderungen erfordern eine neue Vorschau.
+
+Das setzt `pruefung_discard_inspection_draft` im verbundenen MCP-Server voraus. Du brauchst weiterhin Schreibrecht und die passende Beauftragung. Fremde Entwürfe, Entwürfe mit Unterschriftsnamen, Freigaben und eingereichte Prüfungen bleiben geschützt.
+
+## v0.8.0
 
 - Für eine Geräteprüfung die passende Prüfart und den Vorschlag zum Prüfaufbau aus dem verbundenen System abrufen.
 - Den letzten Prüfpunkt aus den erfassten Antworten zusammenfassen. Eigene Ergänzungen erhalten und Änderungen vor der persönlichen Freigabe prüfen.
