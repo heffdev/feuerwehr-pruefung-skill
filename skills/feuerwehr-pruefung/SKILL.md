@@ -58,6 +58,7 @@ Lies nur die benötigte Anleitung. Für einfache Abfragen genügt das angebotene
 
 - **Fahrzeugbelegung, Übungsbesatzung, Fahrzeughistorie, Mitgliederverwaltung, Termine, Dokumente, Kleiderkammer, Wartung, Tragezeiten, Lehrgänge, Brandschutz, eigene Zu- und Absagen, Anwesenheit, Fahrtenbuch, Mängel, Rundmails, Fristen, Statistiken und Stammdaten** stehen in [Wachendienst](references/wachendienst.md). Für „Wer war da?“ zwischen einer Zusage und einer bestätigten Teilnahme unterscheiden.
 - **Einsatzbericht, Diktat, Fahrzeuge, Besatzung und Korrekturen** stehen in [Einsatzentwürfe](references/einsaetze.md). Einen bestehenden Entwurf gezielt öffnen. Eine Zusammenfassung im Chat ist kein Auftrag, einen Bericht anzulegen.
+- **Geräteprüfung starten** mit `pruefung_get_inspection_readiness` vorbereiten. Eine eindeutige Prüfart aus dem Plan nutzen, den vorgeschlagenen Aufbau kurz prüfen lassen und den automatischen Abschlusstext anzeigen. Nur offene Angaben erfragen. Bei älteren Verbindungen das tatsächlich angebotene Schema beachten. Den Ablauf in [Geräteprüfung](references/pruefung.md) lesen.
 - **Geräte, Prüfplan, Prüfnachweis und persönliche Freigabe** stehen in [Geräteprüfung](references/pruefung.md) und der [Werkzeugreferenz für Prüfungen](references/tool-contracts.md). Vor einer Prüfung die persönliche Berechtigung separat prüfen. Die prüfende Person muss die vollständigen Daten selbst in der Anwendung bestätigen. Niemals für sie bestätigen.
 
 ## Lesen, prüfen, speichern
